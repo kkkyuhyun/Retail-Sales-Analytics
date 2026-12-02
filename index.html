@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Retail sales analytics portfolio project covering trends, customer segments, statistical tests, and category prediction.">
+  <title>Retail Sales Analytics | Portfolio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17211f;
+      --muted: #64736e;
+      --paper: #f5f7f2;
+      --card: #ffffff;
+      --line: #dce5df;
+      --green: #176b53;
+      --mint: #d9eee4;
+      --orange: #e5844d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--green);
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+
+    .nav a {
+      color: var(--muted);
+      font-size: .92rem;
+      text-decoration: none;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr .8fr;
+      gap: 44px;
+      align-items: center;
+      padding: 82px 0 64px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 700px;
+      margin: 14px 0 18px;
+      font-size: clamp(2.5rem, 6vw, 4.8rem);
+      line-height: 1.02;
+      letter-spacing: -.055em;
+    }
+
+    .lead {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 1.12rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      border: 1px solid var(--green);
+      border-radius: 8px;
+      background: var(--green);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button.secondary {
+      border-color: var(--line);
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .button.disabled {
+      border-color: var(--line);
+      background: #e9eeeb;
+      color: #78837e;
+      cursor: not-allowed;
+    }
+
+    .hero-card {
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      box-shadow: 0 18px 50px #173a2b0d;
+    }
+
+    .hero-card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--green);
+      font-size: 2.8rem;
+      line-height: 1;
+    }
+
+    .hero-card p { margin: 10px 0 0; color: var(--muted); }
+
+    section { padding: 42px 0; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      letter-spacing: -.035em;
+    }
+
+    .section-heading p {
+      max-width: 540px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+    }
+
+    .card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); }
+
+    .result {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--green);
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-left: 4px solid var(--orange);
+      border-radius: 6px;
+      background: #fff7f0;
+      color: #60432f;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      counter-reset: step;
+    }
+
+    .step {
+      min-height: 148px;
+      padding: 18px;
+      border-top: 3px solid var(--green);
+      background: var(--card);
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: "0" counter(step);
+      display: block;
+      margin-bottom: 20px;
+      color: var(--orange);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
+
+    .step strong { display: block; margin-bottom: 6px; }
+    .step span { color: var(--muted); font-size: .92rem; }
+
+    footer {
+      margin-top: 42px;
+      padding: 26px 0 42px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding-top: 58px; }
+      .grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .section-heading { align-items: start; flex-direction: column; }
+    }
+
+    @media (max-width: 460px) {
+      .steps { grid-template-columns: 1fr; }
+      .wrap { width: min(100% - 28px, 1080px); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">DATA PORTFOLIO</a>
+      <a href="#project">프로젝트</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="project">
+      <div>
+        <div class="eyebrow">Retail · Analytics · Machine Learning</div>
+        <h1>Retail Sales<br>Analytics</h1>
+        <p class="lead">
+          소매 거래 데이터를 바탕으로 매출 흐름과 고객 세그먼트를 탐색하고,
+          통계 검정과 카테고리 예측 모델의 한계까지 확인한 분석 프로젝트입니다.
+        </p>
+        <div class="actions">
+          <span class="button disabled" aria-disabled="true">대시보드 링크 배포 후 추가</span>
+          <a class="button secondary" href="#findings">주요 결과 보기</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <strong>1,000</strong>
+        <b>거래 기록</b>
+        <p>거래일, 고객 특성, 상품 카테고리, 수량, 구매 금액을 분석했습니다.</p>
+      </aside>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>분석 범위</h2>
+        <p>탐색적 분석에서 가설 검정과 예측 모델 평가까지 한 흐름으로 진행했습니다.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Sales Trends</h3>
+          <p>월별 매출 추이와 카테고리별 매출·판매 수량을 살펴봤습니다.</p>
+        </article>
+        <article class="card">
+          <h3>Customer & Seasonality</h3>
+          <p>성별·연령대별 구매량과 계절별 카테고리 분포를 비교했습니다.</p>
+        </article>
+        <article class="card">
+          <h3>Statistical Tests</h3>
+          <p>카이제곱 독립성 검정과 Kruskal–Wallis 검정으로 차이를 확인했습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="findings">
+      <div class="section-heading">
+        <h2>주요 결과</h2>
+        <p>현재 표본에서 관찰된 관계의 크기는 작았고, 검정에서는 유의한 차이를 확인하지 못했습니다.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="result">0.041</span>
+          <h3>Gender × Category</h3>
+          <p>Cramér’s V. 카테고리 분포와 성별의 연관성은 매우 약했습니다.</p>
+        </article>
+        <article class="card">
+          <span class="result">0.062</span>
+          <h3>Age Group × Category</h3>
+          <p>Cramér’s V. 연령대별 카테고리 분포의 효과 크기도 작았습니다.</p>
+        </article>
+        <article class="card">
+          <span class="result">0.004</span>
+          <h3>Age Group × Purchase Amount</h3>
+          <p>Kruskal–Wallis ε². 연령대별 구매금액 차이의 효과 크기는 거의 없었습니다.</p>
+        </article>
+      </div>
+      <div class="note">
+        연령·성별·계절만 사용한 카테고리 분류 모델은 Accuracy 0.35, Macro F1 0.348을 기록했습니다.
+        이는 강한 예측 성능으로 보기 어렵고, 특정 고객층의 선호를 단정할 근거도 부족합니다.
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>다음 단계</h2>
+        <p>개별 상품 추천과 시간 기반 검증을 위해 필요한 데이터와 평가 방향입니다.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><strong>상품 식별</strong><span>각 상품의 안정적인 Product ID를 확보합니다.</span></div>
+        <div class="step"><strong>구매 이력</strong><span>동일 고객의 반복 거래를 날짜와 함께 축적합니다.</span></div>
+        <div class="step"><strong>시간 분리</strong><span>과거 구매로 학습하고 이후 구매로 검증합니다.</span></div>
+        <div class="step"><strong>효과 측정</strong><span>Recall@K와 실제 클릭·구매 전환을 평가합니다.</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>프로젝트 한계</h2>
+      </div>
+      <div class="card">
+        <p>
+          데이터에는 개별 Product ID가 없고 고객별 거래도 한 건씩만 있어,
+          개인별 반복 구매 기반의 상품 추천을 학습하거나 시간 순서로 검증할 수 없습니다.
+          금액의 통화 단위도 원본에 명시되어 있지 않아 데이터 단위로 표시합니다.
+          통계 결과는 이 표본에 한정되며 인과관계를 의미하지 않습니다.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Retail Sales Analytics · Portfolio Project</div>
+  </footer>
+</body>
+</html>
