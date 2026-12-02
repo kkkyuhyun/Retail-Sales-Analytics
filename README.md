@@ -1,7 +1,7 @@
 # Retail Sales Analytics Portfolio
 
 A portfolio project exploring a retail transaction dataset with an interactive Streamlit dashboard and a static project page.
-👉https://retail-sales-analytics-kkkyuhyun.streamlit.app/
+<br>👉https://retail-sales-analytics-kkkyuhyun.streamlit.app/</br>
 
 ## Project contents
 
